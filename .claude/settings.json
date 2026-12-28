@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__Supabase__*",
+      "mcp__Vercel__*"
+    ]
+  }
+}
