@@ -25,8 +25,15 @@
 - 守るもの: @docs/SECURITY.md
 - 変更を確かめるとき: `.claude/skills/verify/SKILL.md`
 
+## PR を出す前に
+
+1. 確かめる：`.claude/skills/verify/SKILL.md` を通す。通らない段は直す。確かめられない段は、理由を PR の本文に書く。
+2. 自分の差分を読み直す：この変更が足した不具合は直す。前からあった不具合は直さず、PR の本文の「別に見つかったこと」に書く。直しは2回まで。
+3. PR の本文は5つの欄で書く：結論（マージしてよいか・条件）／何を変えたか／どこに影響するか／確かめた結果／確かめていないこと。マージはしない（リポジトリの持ち主が押す）。
+
 ## 現在地（2026-12-28）
 
+- 2027-01-01 「PR を出す前に」の3行を足した（文書だけ。動きは変わらない）
 - 2026-12-28 原則の文書（`docs/PRODUCT.md`・`docs/DESIGN.md`・`docs/SECURITY.md`）と、確かめ方のスキルを足した。コードは変えていない
 - **2026-10-20 SEO/Search Console**：`index.html` に canonical・OGP（`assets/og.jpg`）・Twitter カード、`robots.txt`・`sitemap.xml`（トップ・terms・privacy）を追加し `firebase deploy --only hosting` で反映。Search Console（omata.yusuke1990）に `https://tokyo-metro-run.web.app/` を登録。検証メタは index.html にあり、**このプロパティ専用の値**（vercel.app の4サイトとは別の値。削除すると所有権が失効する）
 
