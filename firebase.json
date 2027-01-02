@@ -6,9 +6,12 @@
       ".firebaserc",
       "database.rules.json",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**",
       "README*",
-      "*.md"
+      "*.md",
+      "**/*.md",
+      "docs/**"
     ],
     "rewrites": [
       {
