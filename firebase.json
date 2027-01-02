@@ -11,7 +11,8 @@
       "README*",
       "*.md",
       "**/*.md",
-      "docs/**"
+      "docs/**",
+      "**/*.zip"
     ],
     "rewrites": [
       {
