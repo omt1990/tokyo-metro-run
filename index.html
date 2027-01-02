@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>東京メトロラン</title>
-<meta name="description" content="東京メトロ駅を巡るリアル移動型ビンゴゲーム">
+<meta name="description" content="地下鉄に乗って遊ぶ、チーム対戦の駅ビンゴ">
 <meta name="theme-color" content="#1f2f56">
 <link rel="canonical" href="https://tokyo-metro-run.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="東京メトロラン">
 <meta property="og:title" content="東京メトロラン">
-<meta property="og:description" content="東京メトロ駅を巡るリアル移動型ビンゴゲーム">
+<meta property="og:description" content="地下鉄に乗って遊ぶ、チーム対戦の駅ビンゴ">
 <meta property="og:url" content="https://tokyo-metro-run.web.app/">
 <meta property="og:image" content="https://tokyo-metro-run.web.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="東京メトロラン">
-<meta name="twitter:description" content="東京メトロ駅を巡るリアル移動型ビンゴゲーム">
+<meta name="twitter:description" content="地下鉄に乗って遊ぶ、チーム対戦の駅ビンゴ">
 <meta name="twitter:image" content="https://tokyo-metro-run.web.app/assets/og.jpg">
 <!-- Google Search Console（omata.yusuke1990）の所有権確認。削除すると所有権が失効する -->
 <meta name="google-site-verification" content="RCqZPo0jKIXbBnW4r0Z1DM16T3tjRhQcp4jLGL70IkY">
@@ -55,11 +55,11 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f7f8f5;color:#141413;min-
 }
 .wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--border);border-right:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0)}
 .hdr{background:var(--surface);border-bottom:1px solid var(--border-strong);padding:calc(12px + env(safe-area-inset-top,0)) 14px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.logo{font-family:'Barlow Condensed',sans-serif;font-size:28px;letter-spacing:.08em;color:var(--accent);line-height:1}
+.logo{font-weight:900;font-size:20px;letter-spacing:.02em;word-break:keep-all;color:var(--accent);line-height:1}
 .timer{font-family:'Barlow Condensed',sans-serif;font-size:28px;color:var(--navy);line-height:1;text-align:right}
 .timer.end{color:var(--red);animation:pulse 1s infinite}
 .hdr span,.hdr button{white-space:nowrap}
-@media(max-width:400px){.logo{font-size:22px}.timer{font-size:24px}}
+@media(max-width:400px){.logo{font-size:14px;line-height:1.15}.timer{font-size:24px}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .sbar{background:var(--surface-sub);padding:10px 14px;display:flex;gap:8px;border-bottom:1px solid var(--border)}
 .si{flex:1;background:var(--surface);border-radius:16px;padding:9px 8px;text-align:center;border:1px solid var(--border)}
@@ -191,7 +191,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f7f8f5;color:#141413;min-
 .step-label{font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px}
 .rule-screen{position:fixed;inset:0;background:var(--bg);z-index:700;overflow-y:auto;display:flex;flex-direction:column}
 .rule-hero{padding:32px 20px 20px;text-align:center}
-.rule-hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+.rule-hero-title{font-weight:900;font-size:30px;letter-spacing:.02em;color:var(--accent);margin-bottom:6px}
 .rule-hero-sub{font-size:12px;color:var(--muted)}
 .rule-body{flex:1;padding:0 16px 16px}
 .rule-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:10px}
@@ -239,7 +239,7 @@ textarea.sinp{resize:vertical}
 .title-with-icon{display:flex;align-items:center;gap:8px}
 @media (max-width:480px){
   .wrap{border:none}
-  .logo{font-size:26px}
+  .logo{font-size:14px;line-height:1.15}
   .timer{font-size:24px}
   .code-big{font-size:48px}
 }
@@ -966,12 +966,12 @@ function buildRuleSummary(gameState){
     'ミッションは1駅につき1件まで記録できます。',
     '証拠の写真などはLINEグループに残してください。',
     cfg.mode==='double'
-      ?'ダブルビンゴは駅ビンゴとミッションビンゴを同時進行します。'
-      :'ベーシックは駅ビンゴのみで進行します。',
+      ?'ダブルビンゴ：駅の盤とミッションの盤を、同時に進めます。'
+      :'ベーシック：駅の盤だけで進めます。',
   ];
   const diffRules=[
     `大会名：${gameState?.title||'未設定'}`,
-    `開催状態：${gameState?.state||'recruiting'}`,
+    `開催状態：${STATE_LABELS[gameState?.state||'recruiting']||gameState.state}`,
     `スタート駅：${gameState?.startStationName||gameState?.startStationId||'未設定'}`,
     `開始〜終了：${gameState?.startAt||'-'} 〜 ${gameState?.endAt||'-'}`,
     gameState?.extras?.goalStation?`ゴール駅：${gameState.extras.goalStation}`:'ゴール駅：未設定',
@@ -1047,7 +1047,7 @@ function RuleScreen({gameState,onClose,requireConfirm=false}){
   const rules=buildRuleSummary(gameState);
   return<div className="rule-screen">
     <div className="rule-hero">
-      <div className="rule-hero-title">METRO RUN</div>
+      <div className="rule-hero-title">東京メトロラン</div>
       <div className="rule-hero-sub">ゲームを始める前にルールを確認してください</div>
     </div>
     <div className="rule-body">
@@ -1072,9 +1072,8 @@ function RuleScreen({gameState,onClose,requireConfirm=false}){
       {mode==='double'&&<div className="rule-card">
         <div className="rule-card-title"><span className="icon-chip"><Icon name="target" size={16}/></span>ミッションビンゴ</div>
         <div className="rule-card-body">
-          駅ビンゴに加えて、ミッションビンゴも同時進行します。<br/>
           ミッションは内容を記録するとその場で反映されます。<br/>
-          同じ駅ではミッションを1件までしか記録できません。<br/><br/>
+          <br/>
           <span style={{color:'var(--yellow)',fontWeight:700}}>総合点 = 駅ポイント × ミッションポイント</span><br/>
           それぞれ「1マス +1pt / ビンゴ成立 +3pt」で計算します。
         </div>
@@ -1087,7 +1086,7 @@ function RuleScreen({gameState,onClose,requireConfirm=false}){
         </div>
       </div>}
       <div className="rule-card">
-        <div className="rule-card-title"><span className="icon-chip"><Icon name="clipboard" size={16}/></span>大会ごとの差分ルール</div>
+        <div className="rule-card-title"><span className="icon-chip"><Icon name="clipboard" size={16}/></span>大会ごとの追加ルール</div>
         {rules.diff.map((t,i)=><div key={i} className="rule-check">
           <div className="rule-check-icon" style={{color:'var(--orange)'}}>!</div>
           <div className="rule-check-text">{t}</div>
@@ -1187,7 +1186,7 @@ function BingoPage({gameState,myTeamId,config,canViewOpponents,showOpponentDetai
           ?<>
             <div className="score-row"><span className="lbl">駅ポイント</span><span className="val">{viewScore.stPoints}pt</span></div>
             <div className="score-row"><span className="lbl">ミッションポイント</span><span className="val">{viewScore.msPoints}pt</span></div>
-            <div className="score-row"><span className="lbl">掛け算</span><span className="val">{viewScore.stPoints} × {viewScore.msPoints}</span></div>
+            <div className="score-row"><span className="lbl">駅 × ミッション</span><span className="val">{viewScore.stPoints} × {viewScore.msPoints}</span></div>
           </>
           :<div className="score-row"><span className="lbl">ビンゴ（{viewScore.stB}列×3pt）</span><span className="val">{viewScore.stB*3}pt</span></div>}
         <div className="score-row"><span>合計</span><span className="val" style={{fontSize:20}}>{viewScore.total}pt</span></div></>
@@ -1375,7 +1374,7 @@ function ScorePage({gameState,myTeamId,isFinished}){
       {mode==='double'?<>
       <div className="score-row"><span className="lbl">駅ポイント</span><span className="val">{myTeam.stPoints}pt</span></div>
       <div className="score-row"><span className="lbl">ミッションポイント</span><span className="val">{myTeam.msPoints}pt</span></div>
-      <div className="score-row"><span className="lbl">掛け算</span><span className="val">{myTeam.stPoints} × {myTeam.msPoints}</span></div>
+      <div className="score-row"><span className="lbl">駅 × ミッション</span><span className="val">{myTeam.stPoints} × {myTeam.msPoints}</span></div>
       <div className="score-row"><span>合計</span><span className="val" style={{fontSize:22}}>{myTeam.total}pt</span></div>
       </>:<>
       <div className="score-row"><span className="lbl">マス（{myTeam.masks}×1pt）</span><span className="val">{myTeam.masks}pt</span></div>
@@ -1666,7 +1665,7 @@ function OrganizerSetup({onCreateGame,onBack}){
       <input className="sinp sm" placeholder="ゴール条件" value={goalCondition} onChange={e=>setGoalCondition(e.target.value)}/>
       <input className="sinp sm" placeholder="合流地点" value={meetupPoint} onChange={e=>setMeetupPoint(e.target.value)}/>
       <input className="sinp sm" placeholder="合流時間" value={meetupTime} onChange={e=>setMeetupTime(e.target.value)}/>
-      <textarea className="sinp" placeholder="大会ごとの差分ルール" value={customRules} onChange={e=>setCustomRules(e.target.value)} style={{minHeight:80}}/>
+      <textarea className="sinp" placeholder="大会ごとの追加ルール" value={customRules} onChange={e=>setCustomRules(e.target.value)} style={{minHeight:80}}/>
       {err&&<div style={{fontSize:11,color:'var(--red)',marginTop:8,marginBottom:4}}>{err}</div>}
       <button className="btn pri" disabled={loading} onClick={handleCreate}>
         {loading?'作成中...':<span className="icon-chip"><Icon name="play" size={15}/>ゲームコードを発行する</span>}
@@ -1680,8 +1679,8 @@ function StartScreen({onOrganizer,onPlayer}){
   return<div className="center-overlay">
     <div className="modal">
       <div style={{textAlign:'center',marginBottom:20}}>
-        <div style={{fontFamily:'Barlow Condensed',fontSize:48,letterSpacing:4,color:'var(--accent)',lineHeight:1.1,marginBottom:8}}>METRO RUN</div>
-        <div style={{fontSize:11,color:'var(--muted)'}}>リアル移動型ビンゴゲーム</div>
+        <div style={{fontWeight:900,fontSize:34,letterSpacing:1,color:'var(--accent)',lineHeight:1.2,marginBottom:8}}>東京メトロラン</div>
+        <div style={{fontSize:11,color:'var(--muted)'}}>地下鉄に乗って遊ぶ、チーム対戦の駅ビンゴ</div>
       </div>
       <button className="btn pri" onClick={onOrganizer}><span className="icon-chip"><Icon name="play" size={16}/>新しいゲームを作る（主催者）</span></button>
       <button className="btn sec" style={{marginTop:10}} onClick={onPlayer}><span className="icon-chip"><Icon name="train" size={16}/>コードで参加する（プレイヤー）</span></button>
@@ -1703,7 +1702,8 @@ function ConsentModal({onAccept}){
   return<div className="center-overlay" style={{zIndex:900}}>
     <div className="modal">
       <div style={{textAlign:'center',marginBottom:14}}>
-        <div style={{fontFamily:'Barlow Condensed',fontSize:32,letterSpacing:3,color:'var(--accent)',lineHeight:1.1,marginBottom:4}}>METRO RUN</div>
+        <div style={{fontWeight:900,fontSize:26,letterSpacing:1,color:'var(--accent)',lineHeight:1.2,marginBottom:4}}>東京メトロラン</div>
+        <div style={{fontSize:12,color:'var(--muted)'}}>地下鉄に乗って遊ぶ、チーム対戦の駅ビンゴ</div>
         <div style={{fontSize:13,fontWeight:700,marginTop:10}}>ご利用にあたって</div>
       </div>
       <div style={{fontSize:12,color:'var(--muted)',lineHeight:1.8,marginBottom:14}}>
@@ -2187,7 +2187,7 @@ function App(){
     {showShare&&<ShareModal gameCode={gameState.gameCode} config={cfg} onClose={()=>setShowShare(false)}/>}
 
     <div className="hdr">
-      <div className="logo">METRO RUN</div>
+      <div className="logo">東京<wbr/>メトロラン</div>
       <div style={{display:'flex',alignItems:'center',gap:8}}>
         {IS_DEMO&&<span className="chip" style={{background:'rgba(245,197,24,.15)',color:'var(--yellow)',border:'1px solid rgba(245,197,24,.4)'}}>DEMO</span>}
         {isAdmin&&<div style={{background:'var(--surface-sub)',border:'1px solid var(--border)',borderRadius:20,padding:'4px 10px',fontSize:10,display:'flex',alignItems:'center',gap:5,cursor:'pointer'}} onClick={()=>setShowShare(true)}>
@@ -2241,7 +2241,7 @@ function App(){
         <div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:18,padding:14,marginBottom:12}}>
           <div style={{fontSize:16,fontWeight:700,marginBottom:6}}>{gameState.title}</div>
           <div style={{fontSize:11,color:'var(--muted)',lineHeight:1.8}}>
-            状態: {gameState.state}<br/>
+            状態: {STATE_LABELS[gameState.state]||gameState.state}<br/>
             参加者: {currentParticipant?.name||'未参加'}<br/>
             {myTeam?`所属チーム: ${myTeam.name}`:'所属チーム: 未割り当て'}<br/>
             スタート駅: {gameState.startStationName||gameState.startStationId}
@@ -2250,7 +2250,7 @@ function App(){
         {currentParticipant?.status!=='assigned'||gameState.state!=='in_progress'
           ?<div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:18,padding:14}}>
             <div style={{fontWeight:700,marginBottom:6}}>{currentParticipant?.status==='pending'?'承認待ち':gameState.state==='finished'?'大会は終了しました':'待機中'}</div>
-            <div style={{fontSize:11,color:'var(--muted)',lineHeight:1.8}}>{gameState.state==='finished'?'スコアタブからリザルトを確認できます。':waitingMessage}</div>
+            <div style={{fontSize:11,color:'var(--muted)',lineHeight:1.8}}>{gameState.state==='finished'?'スコアタブで結果を確認できます。':waitingMessage}</div>
           </div>
           :<div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:18,padding:14}}>
             <div style={{fontWeight:700,marginBottom:6}}>ゲーム進行中</div>
