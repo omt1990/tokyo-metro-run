@@ -971,7 +971,7 @@ function buildRuleSummary(gameState){
   ];
   const diffRules=[
     `大会名：${gameState?.title||'未設定'}`,
-    `開催状態：${STATE_LABELS[gameState?.state||'recruiting']}`,
+    `開催状態：${STATE_LABELS[gameState?.state||'recruiting']||gameState.state}`,
     `スタート駅：${gameState?.startStationName||gameState?.startStationId||'未設定'}`,
     `開始〜終了：${gameState?.startAt||'-'} 〜 ${gameState?.endAt||'-'}`,
     gameState?.extras?.goalStation?`ゴール駅：${gameState.extras.goalStation}`:'ゴール駅：未設定',
